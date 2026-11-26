@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    {
+      "description": "Pin Docker images by digest",
+      "matchDatasources": ["docker"],
+      "pinDigests": true
+    },
+    {
+      "description": "Rename the deprecated nginxinc image, keeping the tag",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["docker.io/nginxinc/nginx-unprivileged"],
+      "replacementNameTemplate": "{{{replace 'nginxinc/' 'nginx/' packageName}}}"
+    }
+  ]
+}
